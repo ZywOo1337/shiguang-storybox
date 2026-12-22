@@ -1,0 +1,37 @@
+/* Motion extends the existing paper palette; resting layouts remain unchanged. */
+.hero-stack{position:absolute;inset:0;transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+.theme-card{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.book-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s}
+.nav-item svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.theme-arrow svg,.btn svg,.hero-sample>span{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.choice-box{transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.book-turn{position:absolute;inset:0;z-index:6;perspective:1800px;pointer-events:none;isolation:isolate}
+.book-turn-under{position:absolute;inset:0 auto 0 0;width:50%;height:100%;overflow:hidden}
+.is-reverse>.book-turn-under{left:auto;right:0}
+.turn-leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0% 50%;transform-style:preserve-3d;will-change:transform;z-index:2}
+.is-reverse>.turn-leaf{left:0;transform-origin:100% 50%}
+.turn-face{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.turn-face.spread-text,.book-turn-under.spread-text{background:#fffbf1}
+.turn-back{transform:rotateY(180deg)}
+.turn-face.spread-art>img,.book-turn-under.spread-art>img{width:100%;height:100%;min-height:0;object-fit:cover}
+.turn-face .art-label,.turn-face .edit-page-btn,.book-turn-under .edit-page-btn{visibility:hidden}
+.turn-shade{position:absolute;inset:0;background:linear-gradient(90deg,#2c211922,transparent 16%,#2c21196b);pointer-events:none;backface-visibility:hidden;transform:translateZ(1px)}
+.is-reverse .turn-shade{background:linear-gradient(270deg,#2c211922,transparent 16%,#2c21196b)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .theme-card:hover,.book-card:hover{transform:translateY(-5px)}
+  .theme-card:hover .theme-arrow svg,.btn-primary:hover>svg:last-child{transform:translateX(3px)}
+  .nav-item:hover svg{transform:translateX(2px)}
+  .hero-sample:hover>span{transform:scale(1.1)}
+  .choice-item:hover .choice-box{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .btn:active:not(:disabled),.icon-btn:active:not(:disabled),.hero-sample:active{transform:scale(.97)}
+  .theme-choice input:checked+.choice-box:after{animation:choice-stamp .26s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes choice-stamp{from{opacity:.3;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(max-width:600px){.book-turn{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .hero-stack{transform:none;transition:none}
+  .book-turn{display:none}
+  .theme-card,.book-card,.nav-item svg,.theme-arrow svg,.btn svg,.hero-sample>span{transition:none}
+}

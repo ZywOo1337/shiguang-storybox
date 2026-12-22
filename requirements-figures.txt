@@ -1,0 +1,2 @@
+# Optional dependency for tools/plot_live_sample.py; not needed to run the app.
+matplotlib==3.11.2
